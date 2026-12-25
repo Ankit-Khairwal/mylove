@@ -77,6 +77,29 @@
       .future-page .chapter-kicker { margin-bottom: 12px; }
       .future-page h3 { margin: 0 0 10px; font-size: 21px; }
       .future-page p:last-child { margin: 0; color: var(--plum); font-size: 14px; line-height: 1.7; }
+      .journey { background: var(--white); }
+      .journey-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
+      .journey-item { display: flex; flex-direction: column; gap: 10px; min-height: 180px; padding: 18px 16px; border-top: 2px solid rgba(118,82,116,.3); background: var(--paper); }
+      .journey-label { margin: 0; color: var(--plum); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .journey-item h3 { margin: 0; font-size: 21px; line-height: 1.25; }
+      .journey-item p:last-child { margin: 0; color: var(--plum); font-size: 14px; line-height: 1.65; }
+      .puzzle-shell { max-width: 820px; margin: 0 auto; padding: clamp(22px, 4vw, 36px); border: 1px solid rgba(118,82,116,.18); background: var(--white); text-align: center; }
+      .puzzle-instruction, .puzzle-status, .puzzle-hint { color: var(--plum); font-size: 14px; line-height: 1.65; }
+      .puzzle-answer { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; min-height: 58px; margin-top: 20px; padding: 12px; border: 1px dashed rgba(118,82,116,.3); background: var(--paper); }
+      .puzzle-answer:empty::before { align-self: center; color: var(--plum); content: "Your question will appear here"; font-size: 14px; }
+      .puzzle-word { padding: 5px 8px; color: var(--ink); font-family: var(--serif); font-size: 18px; }
+      .puzzle-choices, .puzzle-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+      .puzzle-choices { margin-top: 20px; }
+      .puzzle-piece { padding: 9px 13px; border: 1px solid rgba(118,82,116,.3); background: var(--white); color: var(--plum); cursor: pointer; font-size: 14px; transition: background .18s ease, color .18s ease; }
+      .puzzle-piece:hover:not(:disabled) { background: var(--plum); color: var(--white); }
+      .puzzle-piece:disabled { opacity: .45; cursor: default; }
+      .puzzle-actions { align-items: center; gap: 24px; margin-top: 16px; }
+      .puzzle-status { min-height: 24px; margin: 16px 0 0; }
+      .puzzle-hint { margin: 10px 0 0; }
+      .puzzle-reveal { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(118,82,116,.18); }
+      .puzzle-reveal[hidden] { display: none; }
+      .puzzle-reveal .kicker { margin-bottom: 8px; }
+      .puzzle-reveal p:last-child { max-width: 580px; margin: 0 auto; color: var(--plum); font-size: 15px; line-height: 1.7; }
       .memory h3 { margin: 0 0 10px; font-size: 24px; }
       .memory p { margin: 0; color: var(--plum); font-size: 14px; }
       .time-section { background: var(--paper); color: var(--ink); }
@@ -127,6 +150,8 @@
         .reason { min-height: 0; padding: 18px; }
         .future-pages { grid-template-columns: 1fr; gap: 12px; }
         .future-page { min-height: 0; padding: 20px; }
+        .journey-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .journey-item { min-height: 0; }
         .time-layout { grid-template-columns: 1fr; gap: 26px; }
         .counter { padding: 22px 14px; }
         .counter-units { gap: 10px; }
@@ -134,6 +159,7 @@
       }
       @media (max-width: 440px) {
         .reason-grid { grid-template-columns: 1fr; }
+        .journey-list { grid-template-columns: 1fr; }
         .chapter-nav { gap: 10px 16px; }
         .chapter-nav a { font-size: 14px; }
       }
@@ -161,6 +187,8 @@
         <a href="#story">The beginning</a>
         <a href="#reasons-heading">Little things I love</a>
         <a href="#keepsakes">Pages still ahead</a>
+        <a href="#journey">Our journey</a>
+        <a href="#puzzle">A little puzzle</a>
         <a href="#question">The question</a>
       </nav>
 
@@ -233,6 +261,49 @@
           <article class="future-page"><p class="chapter-kicker">A page to keep</p><h3>The everyday conversations</h3><p>All the little check-ins, passing thoughts, and long talks that make an ordinary day feel more connected.</p></article>
           <article class="future-page"><p class="chapter-kicker">A page to discover</p><h3>The things still to learn</h3><p>There will always be another story to hear, another detail to remember, and another way to understand the person you are.</p></article>
           <article class="future-page"><p class="chapter-kicker">A page unwritten</p><h3>Whatever comes next</h3><p>No need to rush ahead. The next chapter can be made one honest conversation and one thoughtful moment at a time.</p></article>
+        </div>
+      </section>
+
+      <section class="section journey" id="journey" aria-labelledby="journey-heading">
+        <div class="wrap">
+          <div class="section-head"><p class="kicker">One little moment at a time</p><h2 id="journey-heading">The pages that brought us here.</h2><p>A short path through the pieces of our story I already know and cherish.</p></div>
+          <ol class="journey-list">
+            <li class="journey-item"><p class="journey-label">Where it began</p><h3>One little request</h3><p>Your Instagram request gave me a reason to say hello.</p></li>
+            <li class="journey-item"><p class="journey-label">The first page</p><h3>Getting to know you</h3><p>An easy hello became conversations I looked forward to.</p></li>
+            <li class="journey-item"><p class="journey-label">A feeling taking shape</p><h3>Hours of talking</h3><p>Sharing stories and everyday moments made our connection feel special.</p></li>
+            <li class="journey-item"><p class="journey-label">December 25, 2026</p><h3>The question</h3><p>At 1:00 PM, I asked if you would like to be in a relationship with me.</p></li>
+            <li class="journey-item"><p class="journey-label">The page ahead</p><h3>Written at your pace</h3><p>No rush and no assumptions—just a new page for whatever comes next.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section wrap" id="puzzle" aria-labelledby="puzzle-heading">
+        <div class="section-head"><p class="kicker">A small question, in pieces</p><h2 id="puzzle-heading">Put the words in order.</h2><p>Tap each word to make the question. The final piece reveals the moment this book is about.</p></div>
+        <div class="puzzle-shell">
+          <p class="puzzle-instruction">Choose the words in the order you would read them.</p>
+          <div class="puzzle-answer" id="puzzle-answer" role="list" aria-label="Your arranged question"></div>
+          <div class="puzzle-choices" id="puzzle-choices" role="group" aria-label="Word pieces">
+            <button class="puzzle-piece" type="button" data-word="in">in</button>
+            <button class="puzzle-piece" type="button" data-word="Would">Would</button>
+            <button class="puzzle-piece" type="button" data-word="relationship">relationship</button>
+            <button class="puzzle-piece" type="button" data-word="you">you</button>
+            <button class="puzzle-piece" type="button" data-word="a">a</button>
+            <button class="puzzle-piece" type="button" data-word="like">like</button>
+            <button class="puzzle-piece" type="button" data-word="with">with</button>
+            <button class="puzzle-piece" type="button" data-word="to">to</button>
+            <button class="puzzle-piece" type="button" data-word="me?">me?</button>
+            <button class="puzzle-piece" type="button" data-word="be">be</button>
+          </div>
+          <div class="puzzle-actions">
+            <button class="quiet-button" id="puzzle-hint" type="button" aria-expanded="false" aria-controls="puzzle-hint-text">Need a hint?</button>
+            <button class="quiet-button" id="puzzle-reset" type="button">Start over</button>
+          </div>
+          <p class="puzzle-hint" id="puzzle-hint-text" hidden>Start with “Would” and save “me?” for the end.</p>
+          <p class="puzzle-status" id="puzzle-status" role="status" aria-live="polite">The question is waiting for its first word.</p>
+          <div class="puzzle-reveal" id="puzzle-reveal" hidden>
+            <p class="kicker">The moment behind the question</p>
+            <p>On December 25, 2026 at 1:00 PM, I asked if you would like to be in a relationship with me. Whatever comes next, I am grateful for the story that brought us here.</p>
+          </div>
         </div>
       </section>
 
@@ -311,6 +382,47 @@
         document.getElementById("quote-button").addEventListener("click", () => {
           quoteIndex = (quoteIndex + 1) % quotes.length;
           document.getElementById("quote-text").textContent = quotes[quoteIndex];
+        });
+
+        const puzzleOrder = ["Would", "you", "like", "to", "be", "in", "a", "relationship", "with", "me?"];
+        const puzzlePieces = Array.from(document.querySelectorAll(".puzzle-piece"));
+        const puzzleAnswer = document.getElementById("puzzle-answer");
+        const puzzleStatus = document.getElementById("puzzle-status");
+        const puzzleReveal = document.getElementById("puzzle-reveal");
+        const puzzleHint = document.getElementById("puzzle-hint");
+        const puzzleHintText = document.getElementById("puzzle-hint-text");
+        let puzzleStep = 0;
+        puzzlePieces.forEach((piece) => piece.addEventListener("click", () => {
+          const expectedWord = puzzleOrder[puzzleStep];
+          if (piece.dataset.word !== expectedWord) {
+            puzzleStatus.textContent = `The next word is “${expectedWord}”.`;
+            return;
+          }
+          const placedWord = document.createElement("span");
+          placedWord.className = "puzzle-word";
+          placedWord.setAttribute("role", "listitem");
+          placedWord.textContent = piece.dataset.word;
+          puzzleAnswer.append(placedWord);
+          piece.disabled = true;
+          puzzleStep += 1;
+          if (puzzleStep === puzzleOrder.length) {
+            puzzleStatus.textContent = "You put the whole question together.";
+            puzzleReveal.hidden = false;
+          } else {
+            puzzleStatus.textContent = `${puzzleStep} of ${puzzleOrder.length} words placed.`;
+          }
+        }));
+        puzzleHint.addEventListener("click", () => {
+          const expanded = puzzleHint.getAttribute("aria-expanded") === "true";
+          puzzleHint.setAttribute("aria-expanded", String(!expanded));
+          puzzleHintText.hidden = expanded;
+        });
+        document.getElementById("puzzle-reset").addEventListener("click", () => {
+          puzzleStep = 0;
+          puzzleAnswer.replaceChildren();
+          puzzlePieces.forEach((piece) => { piece.disabled = false; });
+          puzzleReveal.hidden = true;
+          puzzleStatus.textContent = "The question is waiting for its first word.";
         });
 
         const letterDialog = document.getElementById("letter-dialog");
