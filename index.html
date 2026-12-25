@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f6fb" />
+    <meta name="description" content="A little story about Khushi, a first Instagram message, and the moment everything changed." />
+    <title>For Khushi — Our Story</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f8f6fb;
+        --surface: #ffffff;
+        --ink: #302a33;
+        --muted: #796e7a;
+        --berry: #6b355a;
+        --rose: #d7a0b2;
+        --line: #e7dfe9;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; background: var(--paper); }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      a { color: inherit; }
+      button { font: inherit; }
+      .shell { width: min(100% - 40px, 1080px); margin-inline: auto; }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding-block: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      .wordmark { color: var(--berry); font-family: var(--serif); font-size: 20px; letter-spacing: .02em; }
+      .topbar a { color: var(--muted); font-size: 14px; text-decoration: none; }
+      .topbar a:hover, .topbar a:focus-visible { color: var(--berry); }
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: clamp(76px, 13vw, 150px) 0 96px;
+        max-width: 900px;
+      }
+      .eyebrow {
+        margin: 0 0 22px;
+        color: var(--berry);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3, p { margin-top: 0; }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+      h1 {
+        max-width: 850px;
+        margin-bottom: 24px;
+        font-size: clamp(48px, 9vw, 104px);
+        line-height: .99;
+        letter-spacing: -.045em;
+        text-wrap: balance;
+      }
+      h1 span { color: var(--berry); }
+      .hero-copy { max-width: 560px; margin-bottom: 34px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); }
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--berry);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .text-link::after { content: "↓"; font-size: 18px; }
+      .section { padding-block: 80px; border-top: 1px solid var(--line); }
+      .section-heading { max-width: 640px; margin-bottom: 44px; }
+      .section-heading h2 { margin-bottom: 12px; font-size: clamp(36px, 6vw, 58px); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+      .section-heading p { margin-bottom: 0; color: var(--muted); }
+      .story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .story-card {
+        min-height: 250px;
+        padding: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      .story-card .date { display: block; margin-bottom: 28px; color: var(--berry); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .story-card h3 { margin-bottom: 10px; font-size: 27px; line-height: 1.15; }
+      .story-card p { margin-bottom: 0; color: var(--muted); font-size: 15px; }
+      .moment {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr);
+        gap: clamp(36px, 8vw, 100px);
+        align-items: center;
+        padding: clamp(28px, 6vw, 64px);
+        background: var(--berry);
+        color: #fff;
+        border-radius: 4px;
+      }
+      .moment .eyebrow { color: #f1d7e2; }
+      .moment h2 { margin-bottom: 18px; font-size: clamp(38px, 6vw, 66px); line-height: 1.02; letter-spacing: -.035em; }
+      .moment-copy { max-width: 460px; margin-bottom: 0; color: #f1e8ef; }
+      .counter {
+        padding: 26px;
+        border: 1px solid rgba(255,255,255,.36);
+        text-align: center;
+      }
+      .counter-label { display: block; margin-bottom: 12px; color: #f1d7e2; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+      .counter-value { display: block; font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .counter-sub { display: block; margin-top: 10px; color: #f1e8ef; font-size: 13px; }
+      .question { max-width: 720px; margin-inline: auto; text-align: center; }
+      .question h2 { margin-bottom: 18px; font-size: clamp(40px, 7vw, 72px); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+      .question > p { max-width: 500px; margin: 0 auto 28px; color: var(--muted); }
+      .answer-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+      .answer-button {
+        min-width: 140px;
+        padding: 12px 22px;
+        border: 1px solid var(--berry);
+        border-radius: 3px;
+        background: transparent;
+        color: var(--berry);
+        cursor: pointer;
+        font-weight: 700;
+        transition: background-color .18s ease, color .18s ease, transform .18s ease;
+      }
+      .answer-button:hover { transform: translateY(-2px); }
+      .answer-button:focus-visible, .text-link:focus-visible, .topbar a:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+      .answer-button.primary { background: var(--berry); color: #fff; }
+      .answer-button.primary:hover { background: #542744; }
+      .answer-button:not(.primary):hover { background: var(--surface); }
+      .answer-message { min-height: 32px; margin: 22px 0 0; color: var(--berry); font-family: var(--serif); font-size: 22px; }
+      footer { padding: 30px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
+      footer p { margin: 0; }
+      @media (max-width: 760px) {
+        .shell { width: min(100% - 32px, 1080px); }
+        .topbar { padding-block: 18px; }
+        .topbar a { font-size: 13px; }
+        .hero { padding-block: 82px 72px; }
+        .section { padding-block: 64px; }
+        .story-grid { grid-template-columns: 1fr; }
+        .story-card { min-height: 0; }
+        .story-card .date { margin-bottom: 18px; }
+        .moment { grid-template-columns: 1fr; gap: 30px; padding: 28px 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="wordmark" href="#top" aria-label="For Khushi, home">For Khushi</a>
+      <a href="#our-story">Our story</a>
+    </header>
+
+    <main id="top" class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">A little note, just for you</p>
+        <h1 id="hero-title">Khushi, our story began with <span>one message.</span></h1>
+        <p class="hero-copy">A request on Instagram turned into long conversations, little discoveries, and a feeling I wanted to tell you about.</p>
+        <a class="text-link" href="#our-story">Read our story</a>
+      </section>
+
+      <section id="our-story" class="section" aria-labelledby="story-title">
+        <div class="section-heading">
+          <p class="eyebrow">The beginning</p>
+          <h2 id="story-title">From a hello to something meaningful.</h2>
+          <p>Some of the best things start simply. Ours started when your request appeared on Instagram.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card">
+            <span class="date">The first hello</span>
+            <h3>A request, then a conversation</h3>
+            <p>We started talking and soon our chats stretched into hours. Every conversation helped me know you a little more.</p>
+          </article>
+          <article class="story-card">
+            <span class="date">Getting closer</span>
+            <h3>Hours became our own</h3>
+            <p>We shared stories, thoughts, and the small details of our days. Somewhere along the way, you became someone I looked forward to.</p>
+          </article>
+          <article class="story-card">
+            <span class="date">The big question</span>
+            <h3>A moment I will remember</h3>
+            <p>On December 25, 2026, at 1:00 PM, I asked if you would be in a relationship with me. It was the beginning of a new chapter.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="moment-title">
+        <div class="moment">
+          <div>
+            <p class="eyebrow">Since that moment</p>
+            <h2 id="moment-title">A little time capsule.</h2>
+            <p class="moment-copy">Counting from the moment I asked you: December 25, 2026 at 1:00 PM, in your local time.</p>
+          </div>
+          <div class="counter" role="timer" aria-live="off" aria-label="Time since the question">
+            <span class="counter-label" id="counter-label">Time since I asked</span>
+            <span class="counter-value" id="counter-value">Loading…</span>
+            <span class="counter-sub" id="counter-sub">December 25, 2026 · 1:00 PM</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="question-title">
+        <div class="question">
+          <p class="eyebrow">One more time, with all my heart</p>
+          <h2 id="question-title">Khushi, will you be with me?</h2>
+          <p>Whatever you choose, thank you for being part of my story. Your answer stays here on this page; nothing is sent anywhere.</p>
+          <div class="answer-actions" aria-label="Choose your answer">
+            <button class="answer-button primary" type="button" data-answer="yes">Yes, I will</button>
+            <button class="answer-button" type="button" data-answer="no">I need more time</button>
+          </div>
+          <p class="answer-message" id="answer-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell"><p>Made with care for Khushi · <span id="year"></span></p></div>
+    </footer>
+
+    <script>
+      (() => {
+        const askedAt = new Date(2026, 11, 25, 13, 0, 0);
+        const counterLabel = document.getElementById("counter-label");
+        const counterValue = document.getElementById("counter-value");
+        const counterSub = document.getElementById("counter-sub");
+
+        const updateCounter = () => {
+          const now = new Date();
+          const difference = now.getTime() - askedAt.getTime();
+          const future = difference < 0;
+          let remaining = Math.abs(difference);
+          const days = Math.floor(remaining / 86400000);
+          remaining %= 86400000;
+          const hours = Math.floor(remaining / 3600000);
+          remaining %= 3600000;
+          const minutes = Math.floor(remaining / 60000);
+          const seconds = Math.floor((remaining % 60000) / 1000);
+          counterLabel.textContent = future ? "Counting down to the moment" : "Time since I asked";
+          counterValue.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+          counterSub.textContent = future ? "December 25, 2026 · 1:00 PM" : "And every moment since has mattered";
+        };
+
+        updateCounter();
+        window.setInterval(updateCounter, 1000);
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        const answerMessage = document.getElementById("answer-message");
+        document.querySelectorAll("[data-answer]").forEach((button) => {
+          button.addEventListener("click", () => {
+            answerMessage.textContent = button.dataset.answer === "yes"
+              ? "You just made this moment even more special."
+              : "Thank you for being honest. Take all the time you need.";
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
