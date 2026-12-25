@@ -116,7 +116,7 @@
       .answer.primary { background: var(--plum); color: var(--white); }
       .answer.primary:hover { background: var(--ink); }
       .answer-message { min-height: 34px; margin: 20px 0 0; color: var(--plum); font: 21px/1.5 var(--serif); }
-      .letter-fab { position: fixed; right: 26px; bottom: 24px; z-index: 5; display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid rgba(118,82,116,.24); border-radius: 50%; background: var(--white); color: var(--plum); box-shadow: 0 8px 28px rgba(51,37,54,.18); cursor: pointer; font: 27px/1 var(--serif); transition: transform .2s ease; }
+      .letter-fab { position: fixed; right: 26px; bottom: 24px; z-index: 5; display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid var(--plum); border-radius: 50%; background: var(--plum); color: var(--white); box-shadow: 0 8px 28px rgba(51,37,54,.18); cursor: pointer; font: 27px/1 var(--serif); transition: transform .2s ease; }
       .letter-fab:hover { transform: translateY(-3px); }
       .letter-paper { padding: clamp(28px, 7vw, 58px); background: var(--white); }
       .letter-paper h2 { margin: 0 0 24px; color: var(--plum); font-size: clamp(32px, 5vw, 48px); text-align: center; }
@@ -237,16 +237,16 @@
         <div class="wrap proposal-panel">
           <span class="proposal-heart" aria-hidden="true">♡</span>
           <p class="kicker">One more time, with all my heart</p>
-          <h2 id="question-heading">Khushi, will you be with me?</h2>
-          <p>Whatever your answer, thank you for being part of my story. Choose when you are ready—nothing is sent or shared from this page.</p>
-          <div class="answer-row" aria-label="Choose your answer"><button class="answer primary" type="button" data-answer="yes">Yes, I will</button><button class="answer" type="button" data-answer="later">I need more time</button></div>
+          <h2 id="question-heading">Khushi, would you like to be in a relationship with me?</h2>
+          <p>Whatever your answer, thank you for being part of my story. Choose when you feel ready. Nothing is emailed or sent automatically from this page.</p>
+          <div class="answer-row" aria-label="Choose your answer"><button class="answer primary" type="button" data-answer="yes">Yes</button><button class="answer" type="button" data-answer="no">No</button></div>
           <p class="answer-message" id="answer-message" role="status" aria-live="polite"></p>
         </div>
       </section>
     </main>
 
-    <footer><p>Made with care, just for Khushi · <span id="year"></span></p></footer>
-    <button class="letter-fab" id="open-letter" type="button" aria-label="Open the love letter" aria-haspopup="dialog">♡</button>
+    <footer><p>With love from Ankit, just for Khushi · <span id="year"></span></p></footer>
+    <button class="letter-fab" id="open-letter" type="button" aria-label="Open the love letter" aria-haspopup="dialog">♥</button>
 
     <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-title">
       <div class="dialog-bar"><strong>A letter for Khushi</strong><button class="icon-button" type="button" data-close="letter-dialog" aria-label="Close letter">×</button></div>
@@ -327,8 +327,8 @@
         const answerMessage = document.getElementById("answer-message");
         document.querySelectorAll("[data-answer]").forEach((button) => button.addEventListener("click", () => {
           answerMessage.textContent = button.dataset.answer === "yes"
-            ? "You just made this moment even more special. Thank you, Khushi. Please take a screenshot of this moment and send it privately to Ankit."
-            : "Thank you for being honest. Take all the time you need. If you feel comfortable, please send Ankit a screenshot of your answer privately."
+            ? "You just made me so happy, Khushi. Thank you. If you would like, take a screenshot and send it to Ankit privately—nothing is sent automatically."
+            : "Thank you for being honest, Khushi. I respect your answer. If you would like, take a screenshot and send it to Ankit privately—nothing is sent automatically.";
         }));
       })();
     </script>
