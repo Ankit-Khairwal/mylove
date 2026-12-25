@@ -327,8 +327,8 @@
         const answerMessage = document.getElementById("answer-message");
         document.querySelectorAll("[data-answer]").forEach((button) => button.addEventListener("click", () => {
           answerMessage.textContent = button.dataset.answer === "yes"
-            ? "You just made this moment even more special. Thank you, Khushi."
-            : "Thank you for being honest. Take all the time you need."
+            ? "You just made this moment even more special. Thank you, Khushi. Please take a screenshot of this moment and send it privately to Ankit."
+            : "Thank you for being honest. Take all the time you need. If you feel comfortable, please send Ankit a screenshot of your answer privately."
         }));
       })();
     </script>
